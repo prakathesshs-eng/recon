@@ -1,36 +1,19 @@
 import socket
-import sys
-from datetime import datetime
-if len(sys.argv) == 2:
-    target = sys.argv[1]
-else:
-    print("Usage: python scanner.py <IP_ADDRESS>")
+import sys#importing things
+if len(sys.argv) < 2:
+    print("Please provide an IP address.")# example :use python recon.py 192.168.1.1
     sys.exit()
-
-# 2. Set up standard terminal colors for a hacker aesthetic
-GREEN = "\033[92m"
-RED = "\033[91m"
-RESET = "\033[0m"
-print("-" * 50)
-print(f"Scanning Target: {target}")
-print(f"Time Started:    {str(datetime.now())}")
-print("-" * 50)
-ports = [21, 22, 23, 25, 53, 80, 110, 443, 3389, 8080]
-
-try:
-    for port in ports:
-        s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        s.settimeout(0.5) # Fast scan speed
-        
-        result = s.connect_ex((target, port))
-        
-        if result == 0:
-            print(f"[{GREEN}OPEN{RESET}]  Port {port:<5} - Service active")
-        else:
-            print(f"[{RED}CLOSED{RESET}] Port {port:<5}")
-            
-        s.close()
-
-except KeyboardInterrupt:
-    print("\nExiting script.")
-    sys.exit()
+target_ip = sys.argv[1]
+print("Starting scan on target:", target_ip)
+print("---------------------------------")
+ports_to_check = [21, 22, 80, 443]
+for port in ports_to_check:#scanning loop
+    network_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    connection_result = network_socket.connect_ex((target_ip, port))
+    if connection_result == 0:
+        print("Port", port, "is OPEN")
+    else:
+        print("Port", port, "is CLOSED")
+    network_socket.close()
+print("--------------")
+print("Scan finished.")
